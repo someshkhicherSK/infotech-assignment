@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-roboto: "Roboto", sans-serif;
+
+  --color-primary: #4f5de4;
+  --color-primary-hover: #3d4fd1;
+  --color-text-dark: #121212;
+  --color-text-body: #555555;
+  --color-text-muted: #6b7280;
+  --color-purple-light: #eef0ff;
+  --color-purple-accent: #a78bfa;
+  --color-lavender: #e8e4ff;
+  --color-lavender-bg: #f3f1ff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    font-family: var(--font-roboto);
+    color: var(--color-text-dark);
+    background-color: #ffffff;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .text-h1 {
+    font-size: 38px;
+    line-height: 48px;
+    font-weight: 700;
+  }
+  @media (min-width: 768px) {
+    .text-h1 {
+      font-size: 54px;
+      line-height: 75px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .text-h1 {
+      font-size: 64px;
+      line-height: 85px;
+    }
+  }
+
+  .text-h2 {
+    font-size: 34px;
+    line-height: 48px;
+    font-weight: 600;
+  }
+  @media (min-width: 768px) {
+    .text-h2 {
+      font-size: 46px;
+      line-height: 60px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .text-h2 {
+      font-size: 48px;
+      line-height: 70px;
+    }
+  }
+
+  .text-large-title {
+    font-size: 22px;
+    line-height: 32px;
+    font-weight: 600;
+  }
+  @media (min-width: 768px) {
+    .text-large-title {
+      font-size: 24px;
+      line-height: 32px;
+    }
+  }
+
+  .text-title {
+    font-size: 18px;
+    line-height: normal;
+    font-weight: 500;
+  }
+  @media (min-width: 768px) {
+    .text-title {
+      font-size: 20px;
+    }
+  }
+
+  .text-body-regular {
+    font-size: 18px;
+    line-height: 32px;
+    font-weight: 400;
+  }
+
+  .text-body-medium {
+    font-size: 18px;
+    line-height: normal;
+    font-weight: 500;
+  }
+
+  .card-shadow {
+    box-shadow: 0px 8px 24px rgba(79, 93, 228, 0.08);
+  }
+
+  .section-container {
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  @media (min-width: 768px) {
+    .section-container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .section-container {
+      padding-left: 120px;
+      padding-right: 120px;
+    }
+  }
 }
